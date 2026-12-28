@@ -1,0 +1,43 @@
+{
+  "textcnn": {
+    "family": "TextCNN",
+    "config": "textcnn_tuned",
+    "params": {
+      "embed_dim": 200,
+      "num_filters": 100,
+      "kernel_sizes": [
+        3,
+        4,
+        5
+      ],
+      "dropout": 0.4
+    },
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "checkpoint": "textcnn_best.pt",
+    "val_accuracy": 0.8698,
+    "val_macro_f1": 0.869797703231485,
+    "val_auc": 0.9401915999999999,
+    "best_epoch": 8,
+    "train_time_sec": 25.461420200008433,
+    "num_params": 5928902
+  },
+  "gru": {
+    "family": "GRU",
+    "config": "gru_default",
+    "params": {
+      "embed_dim": 128,
+      "hidden_size": 128,
+      "dropout": 0.5
+    },
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "checkpoint": "gru_best.pt",
+    "val_accuracy": 0.8596,
+    "val_macro_f1": 0.8595999775359964,
+    "val_auc": 0.92896544,
+    "best_epoch": 5,
+    "train_time_sec": 45.025341900007334,
+    "num_params": 3739650
+  }
+}

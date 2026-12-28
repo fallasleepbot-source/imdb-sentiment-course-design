@@ -1,0 +1,71 @@
+{
+  "dataset": "IMDB Movie Reviews (binary sentiment)",
+  "data_source": "manual_parquet",
+  "random_seed": 42,
+  "split_strategy": "原始 train 按 label 分层 8:2 划分为 train/val；原始 test 作为最终 test",
+  "split_ratios": {
+    "train_original": {
+      "train": 0.8,
+      "val": 0.2
+    },
+    "test": "原始 test 全量"
+  },
+  "preprocessing": [
+    "html.unescape 反转义",
+    "去除 <br /> 标签",
+    "转小写",
+    "去除非字母字符（保留单词）",
+    "按空白分词",
+    "去除停用词（NLTK stopwords，失败时使用内置停用词表）",
+    "PorterStemmer 词干提取",
+    "去除清洗后空文本",
+    "所有拟合步骤（TF-IDF、词表）只使用 train"
+  ],
+  "stopword_source": "fallback_builtin",
+  "removed_empty_samples": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "splits": {
+    "train": {
+      "samples": 20000,
+      "mean_tokens": 120.59,
+      "median_tokens": 89.0,
+      "p95_tokens": 312.0,
+      "max_tokens": 926,
+      "ratio_over_max_len": 0.0843,
+      "label_distribution": {
+        "0": 10000,
+        "1": 10000
+      },
+      "positive_ratio": 0.5
+    },
+    "val": {
+      "samples": 5000,
+      "mean_tokens": 120.82,
+      "median_tokens": 90.0,
+      "p95_tokens": 310.0,
+      "max_tokens": 1410,
+      "ratio_over_max_len": 0.0832,
+      "label_distribution": {
+        "0": 2500,
+        "1": 2500
+      },
+      "positive_ratio": 0.5
+    },
+    "test": {
+      "samples": 25000,
+      "mean_tokens": 117.84,
+      "median_tokens": 88.0,
+      "p95_tokens": 304.0,
+      "max_tokens": 1157,
+      "ratio_over_max_len": 0.0786,
+      "label_distribution": {
+        "0": 12500,
+        "1": 12500
+      },
+      "positive_ratio": 0.5
+    }
+  }
+}

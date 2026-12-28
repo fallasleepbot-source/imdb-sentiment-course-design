@@ -1,0 +1,4 @@
+model,val_accuracy,val_macro_f1,val_auc,test_accuracy,test_macro_f1,test_auc,num_params,train_time_sec
+TF-IDF+LR,0.8946,0.8946,0.9584,0.887,0.887,0.9562,50001,0.73
+TextCNN,0.8698,0.8698,0.9402,0.8627,0.8627,0.939,5928902,25.46
+GRU,0.8596,0.8596,0.929,0.8521,0.852,0.9251,3739650,45.03

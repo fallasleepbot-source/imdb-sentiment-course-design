@@ -1,0 +1,8 @@
+model,config,lr,dropout,embed_dim,val_accuracy,val_macro_f1,val_auc,best_epoch,train_time_sec
+TF-IDF+LR,C=0.1,,,,0.8622,0.862093,0.936191,,0.5217
+TF-IDF+LR,C=1.0,,,,0.8834,0.883368,0.954448,,0.496
+TF-IDF+LR,C=10.0,,,,0.8946,0.894587,0.958406,,0.7288
+TextCNN,textcnn_default,0.001,0.5,128.0,0.8696,0.869503,0.938094,8.0,17.93
+TextCNN,textcnn_tuned,0.0005,0.4,200.0,0.8698,0.869798,0.940192,8.0,25.46
+GRU,gru_default,0.001,0.5,128.0,0.8596,0.8596,0.928965,5.0,45.03
+GRU,gru_tuned,0.0005,0.3,100.0,0.8366,0.835982,0.915034,4.0,38.31
